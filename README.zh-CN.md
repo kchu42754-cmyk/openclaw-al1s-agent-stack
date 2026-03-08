@@ -101,6 +101,8 @@
 - 同一把 key 在 `https://api.minimax.io` 上返回了 `invalid api key`
 - provenance 现在已经基本可用，但后面还可以继续统一和美化
 
+这个公开仓库已经去掉了具体部署中的敏感环境值。
+
 ## 下一步最值得做的事
 
 1. 接入飞书 / Lark

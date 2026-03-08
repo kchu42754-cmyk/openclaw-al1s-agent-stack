@@ -4,10 +4,10 @@ Last updated: 2026-03-09
 
 ## Host
 
-- Host: `192.168.9.66`
-- User: `unicorn`
-- OpenClaw config dir: `/home/unicorn/.openclaw`
-- Main config: `/home/unicorn/.openclaw/openclaw.json`
+- Host: `your-server-ip`
+- User: `your-user`
+- OpenClaw config dir: `~/.openclaw`
+- Main config: `~/.openclaw/openclaw.json`
 
 ## OpenClaw
 
@@ -47,15 +47,15 @@ Last updated: 2026-03-09
 ### OpenCode
 
 - Connected to MiniMax Coding Plan
-- Workspace: `/home/unicorn/workspaces/opencode`
-- Config: `/home/unicorn/.config/opencode/opencode.json`
+- Workspace: `~/workspaces/opencode`
+- Config: `~/.config/opencode/opencode.json`
 - MiniMax MCP connected
 
 ### Codex
 
 - Logged in
 - Model observed: `gpt-5.3-codex`
-- Workspace: `/home/unicorn/workspaces/codex`
+- Workspace: `~/workspaces/codex`
 
 ## MiniMax Integration
 
@@ -68,21 +68,21 @@ Last updated: 2026-03-09
 
 ### Stable wrappers
 
-- `/home/unicorn/.local/bin/run-minimax-web-search`
-- `/home/unicorn/.local/bin/run-minimax-understand-image`
+- `~/.local/bin/run-minimax-web-search`
+- `~/.local/bin/run-minimax-understand-image`
 
 These wrappers were added to avoid unstable behavior from generic web tools or long-running indirect paths.
 
 ## Workspace Behavior Files
 
-- `/home/unicorn/.openclaw/workspace/SOUL.md`
-- `/home/unicorn/.openclaw/workspace/IDENTITY.md`
-- `/home/unicorn/.openclaw/workspace/USER.md`
-- `/home/unicorn/.openclaw/workspace/MEMORY.md`
-- `/home/unicorn/.openclaw/workspace/ROUTING.md`
-- `/home/unicorn/.openclaw/workspace/TOOLS.md`
-- `/home/unicorn/.openclaw/workspace/CHANNEL-BEHAVIOR.md`
-- `/home/unicorn/.openclaw/workspace/EXECUTOR-PROVENANCE.md`
+- `~/.openclaw/workspace/SOUL.md`
+- `~/.openclaw/workspace/IDENTITY.md`
+- `~/.openclaw/workspace/USER.md`
+- `~/.openclaw/workspace/MEMORY.md`
+- `~/.openclaw/workspace/ROUTING.md`
+- `~/.openclaw/workspace/TOOLS.md`
+- `~/.openclaw/workspace/CHANNEL-BEHAVIOR.md`
+- `~/.openclaw/workspace/EXECUTOR-PROVENANCE.md`
 
 Behavior goals:
 
@@ -96,4 +96,4 @@ Behavior goals:
 
 - provenance is not always perfectly normalized
 - some channel-specific behavior may still depend on channel permission overrides
-- Telegram groups remain intentionally strict
+- group-channel behavior may still require per-channel tuning

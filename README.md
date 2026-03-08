@@ -96,6 +96,8 @@ The current deployment also includes:
 - In this deployment, `https://api.minimax.io` returned `invalid api key`
 - Provenance is already useful, but can still be normalized further
 
+Sensitive deployment-specific values have been intentionally removed from this public repository.
+
 ## Best Next Work
 
 1. Add Feishu / Lark
