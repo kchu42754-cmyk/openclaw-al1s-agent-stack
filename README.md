@@ -1,38 +1,68 @@
 # OpenClaw AL-1S Agent Stack
 
-An opinionated, self-hosted OpenClaw setup for a practical multi-channel assistant that can:
+A practical, self-hosted OpenClaw stack for turning a chat bot into a real working assistant.
 
-- chat through Telegram and Discord
-- route coding work to Codex and OpenCode
-- use MiniMax for natural-language web search and image understanding
-- keep stronger execution discipline than the default out-of-the-box setup
+This project documents a working deployment where `OpenClaw` acts as the single conversation entry point, while `Codex`, `OpenCode`, and `MiniMax` provide specialized execution capabilities behind the scenes.
 
-This repository documents the working setup built on a remote Ubuntu host and preserves the prompt, routing, and operational patterns that made it usable in real conversations.
+English | [简体中文](./README.zh-CN.md)
 
-## What This Stack Includes
+## Why This Repo Exists
 
-- OpenClaw with `full` / `exec` tool permissions
-- Telegram channel with pairing-based DM access
-- Discord channel with open group routing for server testing
-- OpenCode connected to MiniMax Coding Plan
-- Codex logged in and available for bounded execution tasks
-- High-execution workspace behavior files
-- Shared memory and per-agent workspaces
-- Natural-language routing for:
-  - coding and repo tasks
-  - MiniMax web search
-  - MiniMax image understanding
+Most agent demos are easy to start but hard to trust.
 
-## Core Design
+This stack was tuned for a more practical goal:
 
-The design goal is simple:
+- talk to one assistant through messaging apps
+- route coding tasks to real coding executors
+- use web search and image understanding in natural language
+- reduce tool hallucination and fake provenance
+- keep the system usable for day-to-day operations
 
-- OpenClaw is the single chat entry point
-- OpenClaw keeps the main behavioral rules and continuity
-- Codex and OpenCode act as executors, not the source of truth
-- MiniMax is exposed through natural-language search and image workflows
+It is not just a generic OpenClaw installation note. It is a documented working pattern for building a more execution-oriented OpenClaw assistant.
 
-## Current Capabilities
+## What It Can Do
+
+- Chat through Telegram
+- Chat through Discord
+- Route bounded coding tasks to Codex
+- Route coding and repo tasks to OpenCode
+- Use MiniMax for natural-language web search
+- Use MiniMax for natural-language image understanding
+- Keep stronger behavioral rules than the default OpenClaw workspace setup
+
+Example requests:
+
+- `Help me check today's gold price`
+- `Search the OpenClaw official website`
+- `Explain this image`
+- `Use Codex and summarize how this project should be started`
+
+## Stack Overview
+
+- `OpenClaw`
+  Main orchestration layer and chat entry point
+- `Telegram`
+  Private paired access
+- `Discord`
+  Server-based chat access
+- `Codex`
+  Explicit executor for bounded coding tasks
+- `OpenCode`
+  Default coding executor
+- `MiniMax`
+  Natural-language web search and image understanding
+
+## Design Principles
+
+- One assistant, multiple backends
+- Natural language first, command syntax second
+- Executors must be real, not implied
+- Provenance should be visible
+- Workspace behavior matters as much as model choice
+
+## Current State
+
+The documented stack has already been validated in real use:
 
 - Telegram bot works
 - Discord bot works
@@ -41,45 +71,46 @@ The design goal is simple:
 - Explicit Codex routing works
 - Explicit OpenCode routing works
 
-Examples:
+The current deployment also includes:
 
-- `Help me check today's gold price`
-- `Search the OpenClaw official website`
-- `Explain this image`
-- `Use Codex and summarize this project startup flow`
+- OpenClaw with `full` / `exec` permissions
+- per-agent workspaces
+- shared memory directories
+- custom routing behavior
+- stricter anti-hallucination executor rules
 
-## Repository Layout
+## Repository Contents
 
-- `README.md`
-  English overview
-- `README.zh-CN.md`
-  Chinese overview
-- `docs/remote-state.md`
-  Working remote-state snapshot
-- `docs/next-steps.md`
+- [`README.md`](./README.md)
+  English project overview
+- [`README.zh-CN.md`](./README.zh-CN.md)
+  Chinese project overview
+- [`docs/remote-state.md`](./docs/remote-state.md)
+  Remote deployment snapshot
+- [`docs/next-steps.md`](./docs/next-steps.md)
   Suggested future work
 
-## Suggested Repository Name
+## Notes From Real Deployment
 
-Recommended GitHub repository name:
+- The tested MiniMax Coding Plan key worked with `https://api.minimaxi.com`
+- In this deployment, `https://api.minimax.io` returned `invalid api key`
+- Provenance is already useful, but can still be normalized further
+
+## Best Next Work
+
+1. Add Feishu / Lark
+2. Normalize provenance labels
+3. Extract reusable pieces into one or more ClawHub skills
+4. Expand the repo with installation and configuration examples
+
+## Repository Name
+
+Recommended name:
 
 - `openclaw-al1s-agent-stack`
 
-Why this name:
+The name reflects three things clearly:
 
-- `openclaw`: clearly states the platform
-- `al1s`: matches the deployed assistant identity
-- `agent-stack`: communicates that this is a full integration stack, not just a single plugin
-
-## Notes
-
-- The current MiniMax Coding Plan key works with `https://api.minimaxi.com` in this deployment.
-- The officially documented `https://api.minimax.io` endpoint did not work with the tested key and returned `invalid api key`.
-- Provenance formatting is already useful, but can still be polished further.
-
-## Next Recommended Work
-
-1. Add Feishu/Lark
-2. Normalize provenance labels
-3. Publish the reusable parts as one or more ClawHub skills
-4. Push this repository to GitHub
+- `openclaw`: the platform
+- `al1s`: the deployed assistant identity
+- `agent-stack`: this is a full integration pattern, not a single plugin
